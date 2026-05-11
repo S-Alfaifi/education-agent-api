@@ -1,0 +1,147 @@
+{
+  "name": "Educational Summary + Infographic Agent - Cloud Friendly",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "educational-agent",
+        "responseMode": "responseNode",
+        "options": {
+          "binaryData": true
+        }
+      },
+      "id": "WebhookUploadFiles",
+      "name": "Webhook - Upload files",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "educational-agent-upload"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$vars.PYTHON_API_BASE_URL}}/run-full-pipeline",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$vars.SERVICE_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "raw_subject",
+              "inputDataFieldName": "raw_subject"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "summary_example_1",
+              "inputDataFieldName": "summary_example_1"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "summary_example_2",
+              "inputDataFieldName": "summary_example_2"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "infographic_example_1",
+              "inputDataFieldName": "infographic_example_1"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "infographic_example_2",
+              "inputDataFieldName": "infographic_example_2"
+            },
+            {
+              "name": "generate_images",
+              "value": "={{$json.generate_images || false}}"
+            },
+            {
+              "name": "max_infographic_slides",
+              "value": "={{$json.max_infographic_slides || ''}}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          },
+          "timeout": 900000
+        }
+      },
+      "id": "RunPythonPipeline",
+      "name": "HTTP - Run Python pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "responseDataSource": "firstEntryBinary",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/zip"
+              },
+              {
+                "name": "Content-Disposition",
+                "value": "attachment; filename=education_agent_output_package.zip"
+              }
+            ]
+          }
+        }
+      },
+      "id": "RespondZip",
+      "name": "Respond - ZIP package",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [860, 300]
+    }
+  ],
+  "connections": {
+    "Webhook - Upload files": {
+      "main": [
+        [
+          {
+            "node": "HTTP - Run Python pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP - Run Python pipeline": {
+      "main": [
+        [
+          {
+            "node": "Respond - ZIP package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-05-11T00:00:00.000Z",
+  "versionId": "1"
+}

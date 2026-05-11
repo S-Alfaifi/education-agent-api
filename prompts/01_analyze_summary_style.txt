@@ -1,0 +1,36 @@
+Analyze the following Arabic educational summary examples.
+
+Return only JSON.
+
+Extract a reusable style profile that can be applied to any new raw subject.
+
+Focus on:
+- opening style
+- cover page structure
+- student tone
+- motivational expressions
+- lesson structure
+- how definitions are shortened
+- how examples are selected
+- review question style
+- formatting rules
+- Arabic right-to-left expectations
+
+Do not copy long copyrighted text from the examples.
+
+JSON schema:
+{
+  "summary_style_name": "",
+  "tone": "",
+  "audience": "",
+  "cover_structure": [],
+  "welcome_structure": [],
+  "lesson_structure": [],
+  "common_phrases": [],
+  "formatting_rules": [],
+  "question_style": [],
+  "do_not_do": []
+}
+
+EXAMPLES:
+{{SUMMARY_EXAMPLES_TEXT}}

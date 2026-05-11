@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: education-agent-api
+    env: docker
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_TEXT_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-1
+      - key: SERVICE_API_KEY
+        sync: false
+      - key: OUTPUT_DIR
+        value: /tmp/education_agent_outputs

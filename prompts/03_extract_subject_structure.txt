@@ -1,0 +1,40 @@
+You are analyzing a raw Arabic school subject/book.
+
+Read the material and extract the educational structure.
+
+Rules:
+- Do not copy long passages.
+- Rewrite in concise Arabic.
+- Preserve accuracy.
+- Include important definitions, rules, examples, texts, projects, and review points.
+- If text extraction is messy, infer carefully from repeated headings and context.
+
+Return only JSON:
+{
+  "subject": "",
+  "grade": "",
+  "term": "",
+  "main_unit": "",
+  "sections": [
+    {
+      "title": "",
+      "type": "",
+      "summary": "",
+      "key_points": [],
+      "definitions": [
+        {"term": "", "definition": ""}
+      ],
+      "examples": [],
+      "expected_questions": []
+    }
+  ],
+  "memorization_texts": [],
+  "project": {
+    "title": "",
+    "steps": []
+  },
+  "final_review_points": []
+}
+
+RAW MATERIAL:
+{{RAW_SUBJECT_TEXT}}

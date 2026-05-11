@@ -1,0 +1,10 @@
+services:
+  education-agent-api:
+    build: .
+    container_name: education-agent-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./outputs:/tmp/education_agent_outputs

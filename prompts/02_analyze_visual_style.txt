@@ -1,0 +1,41 @@
+Analyze the following Arabic infographic examples.
+
+Return only JSON.
+
+Extract a reusable visual style profile.
+
+Focus on:
+- page orientation
+- color palette
+- title hierarchy
+- card types
+- roadmap style
+- icons
+- arrows and connectors
+- circles and badges
+- text density
+- slide/page patterns
+- final summary style
+
+Do not copy exact logos, brand names, watermarks, or protected marks.
+
+JSON schema:
+{
+  "visual_style_name": "",
+  "page_format": "16:9 landscape",
+  "colors": {
+    "primary": "",
+    "secondary": "",
+    "accent": "",
+    "background": ""
+  },
+  "typography": [],
+  "layout_patterns": [],
+  "icon_style": [],
+  "slide_types": [],
+  "rules": [],
+  "do_not_do": []
+}
+
+EXAMPLES:
+{{INFOGRAPHIC_EXAMPLES_TEXT}}

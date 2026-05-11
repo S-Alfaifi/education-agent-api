@@ -1,0 +1,29 @@
+Convert the infographic storyboard into detailed image-generation prompts.
+
+Rules for every prompt:
+- Arabic RTL.
+- Landscape 16:9.
+- Clean white background.
+- Navy blue headings, teal accents, gold highlights.
+- Rounded cards, soft shadows, icons, arrows, dotted lines, badges.
+- Use short readable Arabic text.
+- Do not include exact logos, watermarks, or brand names.
+- Do not invent excessive text outside the slide content.
+- Each prompt must be self-contained.
+
+Return only JSON:
+{
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "",
+      "image_prompt": ""
+    }
+  ]
+}
+
+STORYBOARD:
+{{STORYBOARD_JSON}}
+
+VISUAL STYLE PROFILE:
+{{VISUAL_STYLE_JSON}}
